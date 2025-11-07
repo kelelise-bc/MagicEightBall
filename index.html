@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Kelly Daniel" />
+    <title>Magic Eight Ball</title>
+  </head>
+  <body>
+    <script>
+      // --- Declare variables ---
+      let userName;
+      let userQuestion;
+      let randomNumber;
+      let playAgain = true;
+
+      // --- Array of responses ---
+      let myEightBall = [
+        "It feels like a yes, but timing matters.",
+        "Not likely — at least not the way you expect.",
+        "The answer’s fuzzy; maybe step back and ask again.",
+        "Yes, though it may unfold quietly.",
+        "No, but something better’s circling back around.",
+        "Unclear energy — take a pause before deciding.",
+        "The path’s open if you trust it.",
+        "Probably not today, but don’t rule it out.",
+      ];
+
+      // Logic
+
+      // Player name input, welcome userName message and prompt to play
+      userName = prompt("Welcome, I am Magic 8 Ball!\n\nWhat is your name?");
+      alert(
+        "Hello, " +
+          userName +
+          "! \n\n" +
+          "I am Magic 8 Ball, the mystical oracle of maybe.\n" +
+          "Ask a yes-or-no question to reveal my insight.\n" +
+          "Cue mystical music..."
+      );
+
+      //Ask question prompt, with text box for user to enter question
+      while (playAgain) {
+        userQuestion = prompt(
+          "Alright, " +
+            userName +
+            "...\n\nAsk me, Magic 8 Ball, your yes-or-no question..."
+        );
+        //Generate randomNumber tied to myEightBall responses
+        randomNumber = Math.floor(Math.random() * myEightBall.length);
+        // Display response, show the question and the Magic 8 Ball's answer
+        alert(
+          "Okay, " +
+            userName +
+            "...\n\n" +
+            'You asked:\n"' +
+            userQuestion +
+            '"\n\n' +
+            "Magic 8 Ball says:\n" +
+            myEightBall[randomNumber]
+        );
+        //Prompt to ask another question or quit.
+        playAgain = confirm(
+          "Would you like to ask another question " + userName + "?"
+        );
+      }
+
+      //Quit generates a mystical goodbye reply.
+      alert(
+        "Cue dramatic exit...\n" +
+          "I, Magic 8 Ball, fade back into the mist...until next time."
+      );
+    </script>
+  </body>
+</html>
